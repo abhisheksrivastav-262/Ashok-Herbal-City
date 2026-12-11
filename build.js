@@ -6,6 +6,11 @@ await mkdir('dist', { recursive: true });
 await cp('index.html', 'dist/index.html');
 await cp('src.js', 'dist/src.js');
 await cp('styles.css', 'dist/styles.css');
+// Keep a deploy-ready copy in public as well. Vercel's "Other" preset often
+// serves public/ directly, while other hosts can use the generated dist/ tree.
+await cp('index.html', 'public/index.html');
+await cp('src.js', 'public/src.js');
+await cp('styles.css', 'public/styles.css');
 await cp('public', 'dist', { recursive: true });
 const routes = {
   about: ['About Ashok Herbal City | Ayurvedic Wellness in Satna', 'Meet Ashok Herbal City and learn about our customer-focused approach to Ayurvedic herbal wellness.'],
@@ -27,6 +32,11 @@ for (const [route, [title, description]] of Object.entries(routes)) {
   const dir = path.join('dist', route);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), html);
+  const publicDir = path.join('public', route);
+  await mkdir(publicDir, { recursive: true });
+  await writeFile(path.join(publicDir, 'index.html'), html);
 }
-console.log('Static site written to dist/');
-await writeFile('dist/404.html', template.replace('<title>Ashok Herbal City | Bringing Health With Herbal</title>', '<title>Page not found | Ashok Herbal City</title>'));
+const notFound = template.replace('<title>Ashok Herbal City | Bringing Health With Herbal</title>', '<title>Page not found | Ashok Herbal City</title>');
+await writeFile('dist/404.html', notFound);
+await writeFile('public/404.html', notFound);
+console.log('Static site written to dist/ and public/');
