@@ -65,3 +65,18 @@
 .ratingstars{color:#c39538;letter-spacing:.11em;font-size:16px}
 .ratingvalue>span:last-child{grid-column:2;font-size:11px;color:var(--muted)}
 @media(max-width:700px){.ratingband{flex-wrap:wrap;gap:18px;padding:24px;margin-bottom:62px}.ratingband>div:first-child{width:100%}.ratingband h2{font-size:23px}.ratingband .button{margin-left:auto}.product-summary{min-height:0}}
+.reviewsection{padding-bottom:82px}
+.reviewsection .sectionhead{margin-bottom:24px}
+.reviewgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reviewcard{min-width:0;padding:20px 22px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(32,57,37,.04)}
+.reviewmark{height:26px;display:block;color:var(--gold);font:40px/.9 var(--serif)}
+.reviewcard>p{min-height:57px;margin:4px 0 20px;color:#334438;font:500 14px/1.65 var(--serif)}
+.reviewby{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:11px;font-size:10px}
+.reviewby b{color:var(--forest)}
+.reviewby span{color:var(--muted)}
+.reviewsection>.textlink{margin-top:20px}
+.floaters svg{display:block;width:24px;height:24px}
+.floatwa{background:#25d366}
+.floatinsta{background:radial-gradient(circle at 30% 110%,#feda75 0%,#fa7e1e 27%,#d62976 56%,#962fbf 78%,#4f5bd5 100%)}
+@media(max-width:900px){.reviewgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.reviewsection{padding-bottom:60px}.reviewgrid{grid-template-columns:1fr}.reviewcard>p{min-height:0}}
