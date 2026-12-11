@@ -48,3 +48,8 @@
 .orderdialog .formcard>button[type=submit]{margin-top:8px}
 @media(max-width:600px){.orderdialog .formcard{padding:27px 20px}.orderdialog .formrow{grid-template-columns:1fr;gap:0}.productbody .buy-now{width:100%}}
 .catcard:hover>img,.productcard>a:hover img{transform:none}
+
+/* Full-bleed botanical backgrounds; keep product artwork uncropped. */
+.heroimage{background-size:cover;background-repeat:no-repeat;background-position:center 56%;animation:none}
+.pagehero{background-size:100% 100%,cover;background-repeat:no-repeat,no-repeat;background-position:center;background-color:#1d3828}
+@media(max-width:600px){.heroimage{background-position:57% center}.pagehero{background-position:center}}
